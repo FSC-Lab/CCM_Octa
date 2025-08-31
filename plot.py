@@ -100,11 +100,14 @@ if __name__ == '__main__':
         elif args.plot_type=='time':
             for i, plot_dim in enumerate(args.plot_dims):
                 plt.plot(t, [x[plot_dim,0] for x in x_closed[n_traj]][:-1], color=colors[i])
+                # plt.plot(t, [x[plot_dim,0] for x in x_closed[n_traj]][:-1], color=colors[i], label=[r"$v_x$", r"$v_y$", r"$v_z$"][i] if n_traj==0 else None)
         elif args.plot_type=='error':
             plt.plot(t, [np.sqrt(((x-xs)**2).sum()) for x, xs in zip(x_closed[n_traj][:-1], xstar)], 'g')
         elif args.plot_type=='control':
             for i in range(len(controls[n_traj][0])):  # for each control dimension
                 plt.plot(t, [u[i,0] for u in controls[n_traj]], label=f'u[{i}]' if n_traj==0 else None)
+                # plt.plot(t, [u[i,0] for u in controls[n_traj]], label=[r"$T$", r"$\omega_x$", r"$\omega_y$", r"$\omega_z$"][i] if n_traj==0 else None)
+                
 
     if args.plot_type=='2D':
         plt.plot([x[args.plot_dims[0],0] for x in xstar], [x[args.plot_dims[1],0] for x in xstar], 'k', label='Reference')
@@ -134,7 +137,7 @@ if __name__ == '__main__':
     plt.subplots_adjust(left=left, bottom=bottom, right=right, top=top)
     handles, labels = plt.gca().get_legend_handles_labels()
     if any(labels):
-        plt.legend(frameon=True)
+        plt.legend(frameon=True)  # Set legend position here
     if args.save_path is not None:
         plt.savefig(args.save_path, dpi=300, bbox_inches='tight')
     else:
